@@ -3,6 +3,27 @@
         <h1 class="text-2xl font-bold mb-6">Admin panel</h1>
 
         <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
+            <div class="border-b border-gray-200 bg-gray-100 px-4 py-3">
+                <h2 class="text-sm font-semibold text-gray-700">Add a genre</h2>
+            </div>
+
+            <form action="{{ route('genres.store') }}" method="post" enctype="multipart/form-data">
+                @csrf
+                {{--                <label for="genre">Genre</label>--}}
+                <input type="text" id="genre" name="genre" value="{{ old('genre') }}"
+                       class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"/>
+                @error('genre')
+                <span class="text-red-600">{{ $message }}</span>
+                @enderror
+                <button type="submit"
+                        class="rounded bg-green-500 px-3 py-2 text-sm font-medium text-white hover:bg-green-600">
+                    Add genre
+                </button>
+            </form>
+        </div>
+
+
+        <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
             <table class="min-w-full divide-y divide-gray-200">
                 <thead class="bg-gray-100">
                 <tr>

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\GenreController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\GameController;
 use App\Http\Controllers\ReviewController;
@@ -9,6 +10,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/games/create', [GameController::class, 'create'])->name('games.create');
 
 Route::get('/games/search', [GameController::class, 'search'])->name('games.search');
 Route::get('/games', [\App\Http\Controllers\GameController::class, 'index'])->name('games.index');
@@ -30,6 +33,7 @@ Route::middleware(['auth', \App\Http\Middleware\UserAdmin::class])->group(functi
     Route::get('/admin', [\App\Http\Controllers\AdminController::class, 'index'])->name('admin.index');
     Route::post('/admin/{game}', [AdminController::class, 'update'])->name('admin.status');
     Route::delete('/admin/{game}', [\App\Http\Controllers\AdminController::class, 'destroy'])->name('admin.destroy');
+    Route::resource('genres', GenreController::class);
 });
 
 Route::get('/dashboard', function () {
