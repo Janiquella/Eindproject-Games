@@ -37,4 +37,11 @@ class GenreController extends Controller
 
         return redirect()->route('admin.index');
     }
+
+    public function destroy(Genre $genre)
+    {
+        $genre->delete();
+        return redirect()->route('admin.index');
+    }
+
 }

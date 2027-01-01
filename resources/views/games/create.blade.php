@@ -41,6 +41,6 @@
         </div>
 
         {{--        <input type="submit" value="Save"/>--}}
-        <button type="submit">Add Game</button>
+        <button type="submit" class="p-2 mt-3 bg-green-400 text-white rounded hover:bg-green-500">Add Game</button>
     </form>
 </x-layout>

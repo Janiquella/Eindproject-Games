@@ -9,7 +9,6 @@
 
             <form action="{{ route('genres.store') }}" method="post" enctype="multipart/form-data">
                 @csrf
-                {{--                <label for="genre">Genre</label>--}}
                 <input type="text" id="genre" name="genre" value="{{ old('genre') }}"
                        class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"/>
                 @error('genre')
@@ -20,8 +19,19 @@
                     Add genre
                 </button>
             </form>
-        </div>
 
+            @foreach($genres as $genre)
+                <form action="{{ route('genres.destroy', $genre) }}" method="post">
+                    @csrf
+                    @method('DELETE')
+                    <span>{{ $genre->name }}</span>
+                    <button type="submit"
+                            class="rounded bg-red-600 px-3 py-2 text-sm font-medium text-white hover:bg-red-700">
+                        Delete genre
+                    </button>
+                </form>
+            @endforeach
+        </div>
 
         <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
             <table class="min-w-full divide-y divide-gray-200">

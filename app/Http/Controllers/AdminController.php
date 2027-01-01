@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Game;
+use App\Models\Genre;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
@@ -12,7 +13,7 @@ class AdminController extends Controller
      */
     public function index()
     {
-        return view('admin.index', ['games' => Game::all()]);
+        return view('admin.index', ['games' => Game::all(), 'genres' => Genre::all()]);
     }
 
     /**
